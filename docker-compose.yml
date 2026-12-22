@@ -1,0 +1,20 @@
+
+services:
+  broker:
+    image: eclipse-mosquitto:2.0.22
+    # Built-in config: listen on 1883, no password (test only)
+    command: mosquitto -c /mosquitto-no-auth.conf
+    ports:
+      - "1883:1883"
+
+
+  fake_sensors:
+    build: 
+      context: .
+      dockerfile: sensors.Dockerfile
+
+    environment:
+      MQTT_HOST: broker
+    
+    depends_on:
+      - broker
