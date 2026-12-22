@@ -18,3 +18,17 @@ services:
     
     depends_on:
       - broker
+
+
+  app:
+    build:
+      context: .
+      dockerfile: app.Dockerfile
+    environment:
+      MQTT_URL: mqtt://broker:1883  # default URL shown in the window
+      DISPLAY: ":0"                 # which screen socket Qt uses
+    # "volumes:" = the -v of docker run: lend the Windows screen (WSLg)
+    volumes:
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix
+    depends_on:
+      - broker

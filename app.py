@@ -1,5 +1,5 @@
 import sys
-
+import os
 from datetime import datetime
 from pathlib import Path
 
@@ -126,7 +126,7 @@ def build_window():
     window.client = None  # no MQTT connection yet
 
     # Widgets = the building blocks you see on screen
-    window.url_input = QLineEdit("mqtt://localhost:1883")
+    window.url_input = QLineEdit(os.environ.get("MQTT_URL","mqtt://localhost:1883"))
     window.connect_button = QPushButton("Se connecter")
     window.connect_button.setObjectName("primary")  # name used by QPushButton#primary in style.qss
     window.status_label = QLabel("Déconnecté")
