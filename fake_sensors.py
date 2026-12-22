@@ -1,11 +1,20 @@
 """Test tool: publishes fake sensor values so the inspector has traffic."""
+import os
 import random
 import time
 
 import paho.mqtt.client as mqtt
 
+# Read the broker address from the environment (set by Docker later).
+# No variable set -> fall back to "localhost", so it still works on my PC.
+host = os.environ.get("MQTT_HOST", "localhost")
+
+
+port = int(os.environ.get("MQTT_PORT", "1883")) # Read mqtt port for env vars
+
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-client.connect("localhost", 1883)
+client.connect(host, port)
+print(f"Connected to {host}:{port}")
 client.loop_start()  # network handled in the background, we just publish
 
 while True:
