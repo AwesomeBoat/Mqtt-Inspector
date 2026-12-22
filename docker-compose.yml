@@ -26,9 +26,11 @@ services:
       dockerfile: app.Dockerfile
     environment:
       MQTT_URL: mqtt://broker:1883  # default URL shown in the window
-      DISPLAY: ":0"                 # which screen socket Qt uses
-    # "volumes:" = the -v of docker run: lend the Windows screen (WSLg)
+      DISPLAY: ${DISPLAY:-:0}       # screen of this machine; none set (Windows) -> :0
+    # "volumes:" = the -v of docker run: lend the screen socket.
+    # ${X11_SOCKET:-/tmp/.X11-unix} = read X11_SOCKET, default = the Linux path.
+    # On Windows, .env sets X11_SOCKET to the WSLg path.
     volumes:
-      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix
+      - ${X11_SOCKET:-/tmp/.X11-unix}:/tmp/.X11-unix
     depends_on:
       - broker

@@ -13,7 +13,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-# Same versions as uv.lock
 RUN pip install --no-cache-dir paho-mqtt==2.2.0 pyside6-essentials==6.12.0
 
 COPY app.py mqtt_client.py style.qss ./
